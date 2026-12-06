@@ -1,0 +1,14 @@
+{
+  "name": "abuzaid-offline-sync",
+  "version": "0.1.0-alpha.1",
+  "private": true,
+  "type": "module",
+  "description": "Pure serializable outbox with explicit operation IDs and acknowledgements",
+  "exports": "./src/index.mjs",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
