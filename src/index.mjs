@@ -1,5 +1,5 @@
 const validId=x=>typeof x==='string'&&/^[a-zA-Z0-9._:-]{1,128}$/.test(x);
-function canonical(v){if(v===null||typeof v==='string'||typeof v==='boolean')return v;if(typeof v==='number'&&Number.isFinite(v))return v;if(Array.isArray(v))return v.map(canonical);if(v&&Object.getPrototypeOf(v)===Object.prototype)return Object.fromEntries(Object.keys(v).sort().map(k=>[k,canonical(v[k])]));throw new TypeError('payload must be JSON-compatible')}
+function canonical(v){if(v===null||typeof v==='string'||typeof v==='boolean')return v;if(typeof v==='number'&&Number.isFinite(v))return Object.is(v,-0)?0:v;if(Array.isArray(v))return Array.from(v,canonical);if(v&&Object.getPrototypeOf(v)===Object.prototype)return Object.fromEntries(Object.keys(v).sort().map(k=>[k,canonical(v[k])]));throw new TypeError('payload must be JSON-compatible')}
 export function createOutbox(){return {version:1,pending:[],acked:[]}}
 function check(s){if(!s||s.version!==1||!Array.isArray(s.pending)||!Array.isArray(s.acked))throw new TypeError('invalid outbox');const ids=new Set();for(const id of s.acked){if(!validId(id)||ids.has(id))throw new TypeError('invalid ack');ids.add(id)}for(const op of s.pending){if(!op||!validId(op.id)||ids.has(op.id))throw new TypeError('invalid pending');canonical(op.payload);ids.add(op.id)}return s}
 export function restore(json){return check(JSON.parse(json))}
