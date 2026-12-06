@@ -1,0 +1,2 @@
+# Contributing
+Open an issue for a proposed change; keep pull requests focused and include tests and documentation. Run npm test on Node.js 20+. Do not include credentials, personal information, client records, unlicensed material or generated changes that you cannot explain and verify. Contributions are subject to the repository license. Health and training claims require traceable evidence and must distinguish estimates from measurements.

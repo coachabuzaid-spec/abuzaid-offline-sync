@@ -1,6 +1,6 @@
 {
   "name": "abuzaid-offline-sync",
-  "version": "0.1.0-alpha.1",
+  "version": "0.1.0-alpha.2",
   "private": true,
   "type": "module",
   "description": "Pure serializable outbox with explicit operation IDs and acknowledgements",
@@ -10,5 +10,14 @@
   },
   "engines": {
     "node": ">=20"
+  },
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/coachabuzaid-spec/abuzaid-offline-sync.git"
+  },
+  "homepage": "https://github.com/coachabuzaid-spec/abuzaid-offline-sync#readme",
+  "bugs": {
+    "url": "https://github.com/coachabuzaid-spec/abuzaid-offline-sync/issues"
   }
 }
