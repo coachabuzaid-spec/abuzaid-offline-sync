@@ -1,3 +1,7 @@
+## 1.1.0-beta.1
+
+- Add guarded concurrent pending merge and atomic in-memory acknowledgement batch.
+
 # Changelog
 
 ## 1.0.0

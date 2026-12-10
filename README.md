@@ -26,3 +26,6 @@ Source code is licensed under Apache-2.0; see LICENSE and NOTICE. The Coach Abuz
 
 ## Alpha.3 changes
 Rejects sparse JSON arrays and normalizes negative zero; tests detached batches and persistence of acknowledgements. Caller still owns storage and server idempotency.
+
+## 1.1.0-beta.1
+mergePending(left,right) merges concurrent enqueues when acknowledgement histories are identical. Reject conflicting operation payloads and divergent acknowledgement histories; do not guess server confirmations. acknowledgeBatch(snapshot,ids) validates all IDs before returning an immutable batch result. Only acknowledge verified server receipts. Neither method provides cross-tab locks, persistence or server-side exactly-once semantics. Existing stable API is unchanged.
